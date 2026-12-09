@@ -23,7 +23,12 @@ const SCHEMAS: Record<string, { label: string; description: string; fields: Fiel
             { name: 'bio', label: 'Biography', type: 'tr-textarea', help: 'Leave an empty line between paragraphs.' },
             { name: 'quote', label: 'Signature quote', type: 'tr-textarea' },
             { name: 'credentials', label: 'Credentials & memberships', type: 'tr-list' },
-            { name: 'logo', label: 'Logo', type: 'image', help: 'The Sobeih logo used in the menu, footer and intro. PNG or SVG with a transparent background works best. Leave empty to use the built-in monogram.' },
+            {
+                name: 'logo',
+                label: 'Logo',
+                type: 'image',
+                help: 'The Sobeih logo used in the menu, footer and intro. PNG or SVG with a transparent background works best. Leave empty to use the built-in monogram.',
+            },
             { name: 'photo', label: 'Hero photo', type: 'image', help: 'Portrait photo, ideally 1200×1500 px or larger.' },
             { name: 'portrait', label: 'About-section photo (optional)', type: 'image', help: 'Falls back to the hero photo.' },
         ],

@@ -110,7 +110,7 @@ export function Hero() {
                 <div className="via-navy-950/40 to-navy-950 absolute inset-0 bg-gradient-to-b from-transparent" />
             </div>
 
-            <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-6 pt-32 pb-24 lg:grid-cols-12 lg:pt-28">
+            <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-6 pt-28 pb-24 lg:grid-cols-12 lg:gap-12 lg:pt-28">
                 <div className="hero-content lg:col-span-7">
                     <div className="hero-fade">
                         <Eyebrow light>{site.hero.eyebrow}</Eyebrow>
@@ -154,7 +154,7 @@ export function Hero() {
                     </div>
                 </div>
 
-                <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+                <div className="relative order-first mx-auto w-full max-w-[17rem] sm:max-w-sm lg:order-none lg:col-span-5 lg:max-w-none">
                     <svg
                         viewBox="0 0 300 300"
                         direction="ltr"

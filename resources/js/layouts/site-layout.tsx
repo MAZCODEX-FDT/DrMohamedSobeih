@@ -330,6 +330,15 @@ function MobileBar() {
             >
                 <Phone className="size-5" />
             </a>
+            <a
+                href={`https://wa.me/${site.contact.whatsapp}`}
+                target="_blank"
+                rel="noopener"
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-[#25D366] text-white"
+                aria-label={t('chat_whatsapp')}
+            >
+                <WhatsAppIcon className="size-6" />
+            </a>
             <Link href={`${base}/book`} className="bg-copper text-ivory flex flex-1 items-center justify-center gap-2 rounded-full font-bold">
                 {t('book_now')} <ArrowUpRight className="size-4 rtl:-scale-x-100" />
             </Link>
@@ -399,7 +408,7 @@ export default function SiteLayout({ children, title, isHome = false }: { childr
                 target="_blank"
                 rel="noopener"
                 aria-label={t('chat_whatsapp')}
-                className="group fixed bottom-24 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl shadow-black/20 transition hover:scale-105 md:bottom-5 ltr:right-5 rtl:left-5"
+                className="group fixed bottom-5 z-40 hidden items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl shadow-black/20 transition hover:scale-105 md:flex ltr:right-5 rtl:left-5"
             >
                 <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-20" />
                 <WhatsAppIcon className="relative size-6" />
