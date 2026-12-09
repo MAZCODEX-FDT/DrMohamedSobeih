@@ -85,7 +85,7 @@ function Content({ service, services, clinics }: Props) {
 
             <section id="book" className="grain bg-navy-950 text-ivory relative py-24">
                 <div className="mx-auto max-w-4xl px-6">
-                    <h2 className="font-display mb-10 text-4xl font-light md:text-5xl">{t('booking_title')}</h2>
+                    <h2 className="font-display mb-10 text-4xl font-bold md:text-5xl">{t('booking_title')}</h2>
                     <BookingForm clinics={clinics} services={services} defaultService={service.id} />
                 </div>
             </section>

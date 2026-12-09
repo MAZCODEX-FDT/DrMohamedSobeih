@@ -17,9 +17,15 @@ export interface SiteSettings {
     stats: { value: number; suffix: string; label: string }[];
     pillars: { title: string; text: string }[];
     journey: { title: string; text: string }[];
+    guide?: { before?: GuideItem[]; day?: GuideItem[]; after?: GuideItem[]; warnings?: GuideItem[] };
     contact: { phone: string; whatsapp: string; email: string; emergency_note: string };
     social: Record<string, string>;
     seo: { title: string; description: string; google_analytics?: string };
+}
+
+export interface GuideItem {
+    title: string;
+    text: string;
 }
 
 export interface ServiceCard {
@@ -55,5 +61,6 @@ export interface SitePageProps {
     locale: Locale;
     site: SiteSettings;
     flash: { success?: string | null };
+    footerPages?: { slug: string; title: string }[];
     [key: string]: unknown;
 }

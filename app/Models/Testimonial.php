@@ -13,7 +13,7 @@ class Testimonial extends Model
 
     protected array $translatable = ['procedure', 'quote'];
 
-    protected $casts = ['is_published' => 'boolean'];
+    protected $casts = ['is_published' => 'boolean', 'submitted_online' => 'boolean'];
 
     public function scopePublished($q)
     {

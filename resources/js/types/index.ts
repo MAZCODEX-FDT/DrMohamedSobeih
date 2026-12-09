@@ -27,6 +27,7 @@ export interface SharedData {
     quote?: { message: string; author: string };
     flash?: { success?: string | null };
     newBookings?: number;
+    pendingReviews?: number;
     auth: Auth;
     [key: string]: unknown;
 }

@@ -64,6 +64,16 @@ const SCHEMAS: Record<string, { label: string; description: string; fields: Fiel
         description: 'The four highlight cards. The first one is shown large with “4K”.',
         fields: [{ name: 'items', label: 'Cards', type: 'repeater', fields: trItem }],
     },
+    guide: {
+        label: 'Patient guide',
+        description: 'Checklists on the Patient guide page: before surgery, on the day, after surgery, and warning signs.',
+        fields: [
+            { name: 'before', label: 'Before surgery', type: 'repeater', fields: trItem },
+            { name: 'day', label: 'On the day', type: 'repeater', fields: trItem },
+            { name: 'after', label: 'After surgery', type: 'repeater', fields: trItem },
+            { name: 'warnings', label: 'Warning signs (call the clinic)', type: 'repeater', fields: trItem },
+        ],
+    },
     journey: {
         label: 'Patient journey',
         description: 'The step-by-step timeline.',

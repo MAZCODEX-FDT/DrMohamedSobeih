@@ -1,7 +1,7 @@
 import Markdown from '@/components/site/markdown';
 import PageHero from '@/components/site/page-hero';
+import { PostGrid } from '@/components/site/sections';
 import SiteLayout, { useSite } from '@/layouts/site-layout';
-import { PostGrid } from '@/pages/public/home';
 import type { PostCard } from '@/types/site';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';

@@ -7,7 +7,9 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpenText,
     CalendarCheck,
+    ClipboardList,
     ExternalLink,
+    FileText,
     HelpCircle,
     Images,
     LayoutGrid,
@@ -21,7 +23,7 @@ import {
 import AppLogo from './app-logo';
 
 export function AppSidebar() {
-    const { newBookings } = usePage<SharedData>().props;
+    const { newBookings, pendingReviews } = usePage<SharedData>().props;
 
     const groups: NavGroup[] = [
         {
@@ -36,16 +38,18 @@ export function AppSidebar() {
             items: [
                 { title: 'Services', url: '/admin/services', icon: Stethoscope },
                 { title: 'Journal', url: '/admin/posts', icon: BookOpenText },
-                { title: 'Testimonials', url: '/admin/testimonials', icon: MessageSquareQuote },
+                { title: 'Testimonials', url: '/admin/testimonials', icon: MessageSquareQuote, badge: (pendingReviews as number) || undefined },
                 { title: 'FAQs', url: '/admin/faqs', icon: HelpCircle },
                 { title: 'Gallery', url: '/admin/gallery', icon: Images },
                 { title: 'Clinics', url: '/admin/clinics', icon: MapPin },
+                { title: 'Pages', url: '/admin/pages', icon: FileText },
             ],
         },
         {
             title: 'Site',
             items: [
                 { title: 'Doctor & home page', url: '/admin/settings/doctor', icon: UserRound },
+                { title: 'Patient guide', url: '/admin/settings/guide', icon: ClipboardList },
                 { title: 'Contact & social', url: '/admin/settings/contact', icon: Settings2 },
                 { title: 'SEO', url: '/admin/settings/seo', icon: Search },
             ],

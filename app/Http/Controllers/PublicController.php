@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Clinic;
 use App\Models\Faq;
 use App\Models\GalleryItem;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Testimonial;
@@ -17,6 +18,16 @@ use Inertia\Response;
 
 class PublicController extends Controller
 {
+    private function ar(): bool
+    {
+        return app()->getLocale() === 'ar';
+    }
+
+    private function page(string $component, array $props, array $meta): Response
+    {
+        return Inertia::render($component, [...$props, 'metaTitle' => $meta['title']])->withViewData(['meta' => $meta]);
+    }
+
     private function services()
     {
         return Service::published()->get()->map(fn (Service $s) => [
@@ -30,6 +41,22 @@ class PublicController extends Controller
         return Clinic::published()->get()->map(fn (Clinic $c) => $c->localized(null, ['id', 'name', 'address', 'hours', 'phone', 'map_url']));
     }
 
+    private function testimonials()
+    {
+        return Testimonial::published()->get()->map(fn ($t) => $t->localized(null, ['id', 'name', 'procedure', 'quote', 'rating']));
+    }
+
+    private function faqs()
+    {
+        return Faq::published()->get()->map(fn (Faq $f) => $f->localized(null, ['id', 'question', 'answer']));
+    }
+
+    private function gallery(?int $limit = null)
+    {
+        return GalleryItem::published()->when($limit, fn ($q) => $q->take($limit))->get()
+            ->map(fn ($g) => ['id' => $g->id, 'title' => $g->tr('title'), 'category' => $g->category, 'image' => Site::media($g->image)]);
+    }
+
     private function postCard(Post $p): array
     {
         return [
@@ -39,29 +66,41 @@ class PublicController extends Controller
         ];
     }
 
-    private function page(string $component, array $props, array $meta): Response
+    private function faqSchema($faqs): array
     {
-        return Inertia::render($component, [...$props, 'metaTitle' => $meta['title']])->withViewData(['meta' => $meta]);
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => collect($faqs)->map(fn ($f) => ['@type' => 'Question', 'name' => $f['question'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']]])->values(),
+        ];
     }
 
     public function home()
     {
-        $faqs = Faq::published()->get()->map(fn (Faq $f) => $f->localized(null, ['id', 'question', 'answer']));
-
-        $faqSchema = [
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            'mainEntity' => $faqs->map(fn ($f) => ['@type' => 'Question', 'name' => $f['question'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']]])->values(),
-        ];
-
         return $this->page('public/home', [
             'services' => $this->services(),
             'clinics' => $this->clinics(),
-            'testimonials' => Testimonial::published()->get()->map(fn ($t) => $t->localized(null, ['id', 'name', 'procedure', 'quote', 'rating'])),
-            'faqs' => $faqs,
-            'gallery' => GalleryItem::published()->take(12)->get()->map(fn ($g) => ['id' => $g->id, 'title' => $g->tr('title'), 'category' => $g->category, 'image' => Site::media($g->image)]),
+            'testimonials' => $this->testimonials()->take(3)->values(),
+            'faqs' => $this->faqs()->take(4)->values(),
+            'gallery' => $this->gallery(6),
             'posts' => Post::published()->take(3)->get()->map(fn ($p) => $this->postCard($p)),
-        ], Site::meta(null, null, null, $faqSchema));
+        ], Site::meta());
+    }
+
+    public function about()
+    {
+        return $this->page('public/about', [
+            'gallery' => $this->gallery(6),
+            'testimonials' => $this->testimonials()->take(3)->values(),
+        ], Site::meta($this->ar() ? 'عن الطبيب' : 'About the surgeon'));
+    }
+
+    public function servicesPage()
+    {
+        return $this->page('public/services', [
+            'services' => $this->services(),
+            'faqs' => $this->faqs()->take(4)->values(),
+        ], Site::meta($this->ar() ? 'التخصصات الجراحية' : 'Surgical specialties'));
     }
 
     public function service(string $slug)
@@ -81,11 +120,87 @@ class PublicController extends Controller
         ]));
     }
 
+    public function guide()
+    {
+        return $this->page('public/guide', ['services' => $this->services()], Site::meta($this->ar() ? 'دليل المريض' : 'Patient guide'));
+    }
+
+    public function bmi()
+    {
+        return $this->page('public/bmi', [
+            'bariatric' => $this->services()->firstWhere('slug', 'bariatric-surgery'),
+        ], Site::meta($this->ar() ? 'حاسبة مؤشر كتلة الجسم' : 'BMI calculator', $this->ar()
+            ? 'احسب مؤشر كتلة الجسم واعرف إن كنت مرشحًا لجراحات السمنة.'
+            : 'Calculate your body mass index and see whether bariatric surgery may be an option for you.'));
+    }
+
+    public function galleryPage()
+    {
+        return $this->page('public/gallery', ['gallery' => $this->gallery()], Site::meta($this->ar() ? 'معرض الصور' : 'Gallery'));
+    }
+
+    public function testimonialsPage()
+    {
+        return $this->page('public/testimonials', [
+            'testimonials' => $this->testimonials(),
+            'services' => $this->services(),
+        ], Site::meta($this->ar() ? 'تجارب المرضى' : 'Patient stories'));
+    }
+
+    public function review(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'procedure' => ['nullable', 'string', 'max:120'],
+            'quote' => ['required', 'string', 'min:20', 'max:1500'],
+            'rating' => ['required', 'integer', 'between:1,5'],
+            'website' => ['prohibited'],
+        ]);
+        $locale = app()->getLocale();
+
+        Testimonial::create([
+            'name' => $data['name'],
+            'phone' => $data['phone'] ?? null,
+            'procedure' => ! empty($data['procedure']) ? [$locale => $data['procedure']] : null,
+            'quote' => [$locale => $data['quote']],
+            'rating' => $data['rating'],
+            'is_published' => false,
+            'submitted_online' => true,
+            'sort' => 99,
+        ]);
+
+        return back()->with('success', 'review');
+    }
+
+    public function clinicsPage()
+    {
+        return $this->page('public/clinics', [
+            'clinics' => $this->clinics(),
+            'services' => $this->services(),
+        ], Site::meta($this->ar() ? 'العيادات' : 'Clinics & locations'));
+    }
+
+    public function faq()
+    {
+        $faqs = $this->faqs();
+
+        return $this->page('public/faq', ['faqs' => $faqs], Site::meta($this->ar() ? 'الأسئلة الشائعة' : 'Frequently asked questions', null, null, $this->faqSchema($faqs)));
+    }
+
+    public function bookPage()
+    {
+        return $this->page('public/book', [
+            'clinics' => $this->clinics(),
+            'services' => $this->services(),
+        ], Site::meta($this->ar() ? 'احجز موعدًا' : 'Book an appointment'));
+    }
+
     public function journal()
     {
         return $this->page('public/journal', [
-            'posts' => Post::published()->paginate(9)->through(fn ($p) => $this->postCard($p)),
-        ], Site::meta(app()->getLocale() === 'ar' ? 'المدونة الطبية' : 'Journal'));
+            'posts' => Post::published()->take(60)->get()->map(fn ($p) => $this->postCard($p)),
+        ], Site::meta($this->ar() ? 'المدونة الطبية' : 'Journal'));
     }
 
     public function post(string $slug)
@@ -102,6 +217,14 @@ class PublicController extends Controller
             'headline' => $data['title'],
             'datePublished' => $data['date'],
         ]));
+    }
+
+    public function customPage(string $slug)
+    {
+        $page = Page::published()->where('slug', $slug)->firstOrFail();
+        $data = [...$page->localized(), 'cover' => Site::media($page->cover)];
+
+        return $this->page('public/page', ['page' => $data], Site::meta($data['seo_title'] ?: $data['title'], $data['seo_description'] ?: $data['intro'], $data['cover']));
     }
 
     public function book(Request $request)
@@ -126,15 +249,20 @@ class PublicController extends Controller
 
     public function sitemap()
     {
+        $static = ['', '/about', '/services', '/patient-guide', '/bmi-calculator', '/gallery', '/testimonials', '/clinics', '/faq', '/book', '/journal'];
         $urls = [];
         foreach (['ar', 'en'] as $l) {
-            $urls[] = url($l);
-            $urls[] = url("$l/journal");
+            foreach ($static as $s) {
+                $urls[] = url($l.$s);
+            }
             foreach (Service::published()->pluck('slug') as $slug) {
                 $urls[] = url("$l/services/$slug");
             }
             foreach (Post::published()->pluck('slug') as $slug) {
                 $urls[] = url("$l/journal/$slug");
+            }
+            foreach (Page::published()->pluck('slug') as $slug) {
+                $urls[] = url("$l/p/$slug");
             }
         }
         $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';

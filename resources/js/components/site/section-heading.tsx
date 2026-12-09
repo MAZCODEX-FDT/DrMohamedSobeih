@@ -41,7 +41,7 @@ export default function SectionHeading({
                 direction="bottom"
                 delay={70}
                 className={cn(
-                    'font-display mt-5 text-4xl leading-[1.08] font-light tracking-[-0.02em] md:text-6xl',
+                    'font-display mt-5 text-4xl leading-[1.08] font-bold tracking-[-0.02em] md:text-6xl',
                     align === 'center' && 'justify-center',
                     light ? 'text-ivory' : 'text-navy',
                 )}

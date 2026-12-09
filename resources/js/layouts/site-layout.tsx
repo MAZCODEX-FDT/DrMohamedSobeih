@@ -34,7 +34,7 @@ function Monogram({ className }: { className?: string }) {
     );
 }
 
-function Nav({ isHome }: { isHome: boolean }) {
+function Nav() {
     const { site, t, locale, base } = useSite();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -49,17 +49,25 @@ function Nav({ isHome }: { isHome: boolean }) {
         else lenis?.start();
     }, [open, lenis]);
 
-    const anchor = (id: string) => (isHome ? `#${id}` : `${base}#${id}`);
     const links = [
-        { href: anchor('about'), label: t('nav_about') },
-        { href: anchor('services'), label: t('nav_services') },
-        { href: anchor('journey'), label: t('nav_journey') },
-        { href: anchor('clinics'), label: t('nav_clinics') },
+        { href: `${base}/about`, label: t('nav_about') },
+        { href: `${base}/services`, label: t('nav_services') },
+        { href: `${base}/patient-guide`, label: t('nav_guide') },
+        { href: `${base}/testimonials`, label: t('nav_stories') },
+        { href: `${base}/clinics`, label: t('nav_clinics') },
         { href: `${base}/journal`, label: t('nav_journal') },
-        { href: anchor('faq'), label: t('nav_faq') },
+    ];
+    const mobileLinks = [
+        { href: base, label: t('nav_home') },
+        ...links,
+        { href: `${base}/gallery`, label: t('nav_gallery') },
+        { href: `${base}/bmi-calculator`, label: t('nav_bmi') },
+        { href: `${base}/faq`, label: t('nav_faq') },
     ];
 
     const { url } = usePage();
+    const path = url.split(/[?#]/)[0];
+    const isActive = (href: string) => (href === base ? path === base : path === href || path.startsWith(`${href}/`));
     const switchHref = url.replace(/^\/(ar|en)/, `/${locale === 'ar' ? 'en' : 'ar'}`);
 
     return (
@@ -80,16 +88,24 @@ function Nav({ isHome }: { isHome: boolean }) {
                             <span className="text-cream/60 block text-[10px] tracking-[0.2em] uppercase">{t('services_eyebrow')}</span>
                         </span>
                     </Link>
-                    <nav className="hidden items-center gap-7 lg:flex">
+                    <nav className="hidden items-center gap-6 xl:flex">
                         {links.map((l) => (
-                            <a
+                            <Link
                                 key={l.href}
                                 href={l.href}
-                                className="group text-ivory/75 hover:text-ivory relative text-[13px] font-medium transition"
+                                className={cn(
+                                    'group relative text-[13px] font-bold whitespace-nowrap transition',
+                                    isActive(l.href) ? 'text-cream' : 'text-ivory/75 hover:text-ivory',
+                                )}
                             >
                                 {l.label}
-                                <span className="bg-copper absolute -bottom-1 h-px w-0 transition-all duration-500 group-hover:w-full ltr:left-0 rtl:right-0" />
-                            </a>
+                                <span
+                                    className={cn(
+                                        'bg-copper absolute -bottom-1 h-0.5 transition-all duration-500 group-hover:w-full ltr:left-0 rtl:right-0',
+                                        isActive(l.href) ? 'w-full' : 'w-0',
+                                    )}
+                                />
+                            </Link>
                         ))}
                     </nav>
                     <div className="flex items-center gap-2">
@@ -101,18 +117,18 @@ function Nav({ isHome }: { isHome: boolean }) {
                         </a>
                         <div className="hidden sm:block">
                             <Magnet padding={40} magnetStrength={4}>
-                                <a
-                                    href={anchor('booking')}
-                                    className="bg-copper text-ivory shadow-copper/30 hover:bg-copper-light inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap shadow-lg transition"
+                                <Link
+                                    href={`${base}/book`}
+                                    className="bg-copper text-ivory shadow-copper/30 hover:bg-copper-light inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-lg transition"
                                 >
                                     {t('book')}
                                     <ArrowUpRight className="size-4 rtl:-scale-x-100" />
-                                </a>
+                                </Link>
                             </Magnet>
                         </div>
                         <button
                             onClick={() => setOpen(true)}
-                            className="border-ivory/20 text-ivory grid size-10 place-items-center rounded-full border lg:hidden"
+                            className="border-ivory/20 text-ivory grid size-10 place-items-center rounded-full border xl:hidden"
                             aria-label="Menu"
                         >
                             <Menu className="size-5" />
@@ -124,7 +140,7 @@ function Nav({ isHome }: { isHome: boolean }) {
             {/* Mobile menu */}
             <div
                 className={cn(
-                    'bg-navy-950/98 fixed inset-0 z-[60] backdrop-blur-xl transition-all duration-500 lg:hidden',
+                    'bg-navy-950/98 fixed inset-0 z-[60] overflow-y-auto backdrop-blur-xl transition-all duration-500 xl:hidden',
                     open ? 'visible opacity-100' : 'invisible opacity-0',
                 )}
             >
@@ -138,29 +154,31 @@ function Nav({ isHome }: { isHome: boolean }) {
                         <X className="size-5" />
                     </button>
                 </div>
-                <nav className="flex flex-col gap-1 px-8 pt-6">
-                    {links.map((l, i) => (
-                        <a
+                <nav className="flex flex-col gap-1 px-8 pt-2 pb-10" data-lenis-prevent>
+                    {mobileLinks.map((l, i) => (
+                        <Link
                             key={l.href}
                             href={l.href}
                             onClick={() => setOpen(false)}
-                            style={{ transitionDelay: open ? `${120 + i * 60}ms` : '0ms' }}
+                            style={{ transitionDelay: open ? `${120 + i * 45}ms` : '0ms' }}
                             className={cn(
-                                'font-display border-ivory/10 text-ivory border-b py-4 text-3xl transition-all duration-700',
+                                'font-display border-ivory/10 flex items-center justify-between border-b py-3.5 text-2xl transition-all duration-700 sm:text-3xl',
+                                isActive(l.href) ? 'text-copper' : 'text-ivory',
                                 open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
                             )}
                         >
                             {l.label}
-                        </a>
+                            <ArrowUpRight className="size-5 opacity-40 rtl:-scale-x-100" />
+                        </Link>
                     ))}
                     <div className="mt-8 flex gap-3">
-                        <a
-                            href={anchor('booking')}
+                        <Link
+                            href={`${base}/book`}
                             onClick={() => setOpen(false)}
-                            className="bg-copper text-ivory flex-1 rounded-full py-4 text-center font-semibold"
+                            className="bg-copper text-ivory flex-1 rounded-full py-4 text-center font-bold"
                         >
                             {t('book_now')}
-                        </a>
+                        </Link>
                         <a href={switchHref} className="border-ivory/20 text-ivory rounded-full border px-6 py-4 font-semibold">
                             {t('lang_switch')}
                         </a>
@@ -172,16 +190,42 @@ function Nav({ isHome }: { isHome: boolean }) {
 }
 
 function Footer() {
-    const { site, t, base } = useSite();
+    const { site, t, base, footerPages } = useSite();
     const year = new Date().getFullYear();
     const socials = Object.entries(site.social ?? {}).filter(([, v]) => v);
+    const columns = [
+        {
+            title: t('menu_practice'),
+            links: [
+                { href: `${base}/about`, label: t('nav_about') },
+                { href: `${base}/services`, label: t('nav_services') },
+                { href: `${base}/clinics`, label: t('nav_clinics') },
+                { href: `${base}/gallery`, label: t('nav_gallery') },
+                { href: `${base}/testimonials`, label: t('nav_stories') },
+            ],
+        },
+        {
+            title: t('menu_patients'),
+            links: [
+                { href: `${base}/book`, label: t('nav_book') },
+                { href: `${base}/patient-guide`, label: t('nav_guide') },
+                { href: `${base}/bmi-calculator`, label: t('nav_bmi') },
+                { href: `${base}/faq`, label: t('nav_faq') },
+                { href: `${base}/journal`, label: t('nav_journal') },
+            ],
+        },
+        {
+            title: t('menu_legal'),
+            links: (footerPages ?? []).map((p) => ({ href: `${base}/p/${p.slug}`, label: p.title })),
+        },
+    ].filter((c) => c.links.length);
     return (
-        <footer className="grain bg-navy-950 text-ivory relative overflow-hidden pt-24 pb-10">
+        <footer className="grain bg-navy-950 text-ivory relative overflow-hidden pt-24 pb-28 md:pb-10">
             <div className="mx-auto max-w-7xl px-6">
                 <div className="grid gap-14 md:grid-cols-12">
                     <div className="md:col-span-5">
                         <Monogram className="text-copper size-14" />
-                        <p className="font-display mt-6 text-3xl leading-tight font-light">{t('footer_tag')}</p>
+                        <p className="font-display mt-6 text-3xl leading-tight font-bold">{t('footer_tag')}</p>
                         <p className="text-ivory/55 mt-4 max-w-sm text-sm">{site.doctor.title}</p>
                     </div>
                     <div className="md:col-span-3">
@@ -218,9 +262,9 @@ function Footer() {
                                 <MapPin className="text-copper size-4" /> {t('clinics_title')}
                             </li>
                             <li>
-                                <a href={`${base}#clinics`} className="text-cream decoration-copper/50 underline underline-offset-4">
-                                    {t('directions')}
-                                </a>
+                                <Link href={`${base}/clinics`} className="text-cream decoration-copper/50 underline underline-offset-4">
+                                    {t('clinic_details')}
+                                </Link>
                             </li>
                         </ul>
                         {socials.length > 0 && (
@@ -240,7 +284,23 @@ function Footer() {
                         )}
                     </div>
                 </div>
-                <div className="font-display text-ivory/[0.06] pointer-events-none mt-20 text-[13vw] leading-none font-light tracking-tight select-none md:text-[9vw]">
+                <div className="border-ivory/10 mt-16 grid gap-10 border-t pt-12 sm:grid-cols-3">
+                    {columns.map((col) => (
+                        <div key={col.title}>
+                            <h4 className="text-copper text-[11px] tracking-[0.3em] uppercase">{col.title}</h4>
+                            <ul className="mt-5 space-y-3 text-sm">
+                                {col.links.map((l) => (
+                                    <li key={l.href}>
+                                        <Link href={l.href} className="text-ivory/70 hover:text-cream font-semibold transition">
+                                            {l.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+                <div className="font-display text-ivory/[0.06] pointer-events-none mt-16 text-[13vw] leading-none font-bold tracking-tight select-none md:text-[9vw]">
                     {site.doctor.short_name}
                 </div>
                 <div className="hairline mt-6" />
@@ -252,6 +312,27 @@ function Footer() {
                 </div>
             </div>
         </footer>
+    );
+}
+
+/** Sticky call / book bar for phones. */
+function MobileBar() {
+    const { site, t, base } = useSite();
+    const { url } = usePage();
+    if (url.split('?')[0] === `${base}/book`) return null;
+    return (
+        <div className="glass-nav fixed inset-x-3 bottom-3 z-40 flex gap-2 rounded-full p-1.5 shadow-2xl md:hidden">
+            <a
+                href={`tel:${site.contact.phone}`}
+                className="border-ivory/15 text-ivory grid size-12 shrink-0 place-items-center rounded-full border"
+                aria-label={t('call')}
+            >
+                <Phone className="size-5" />
+            </a>
+            <Link href={`${base}/book`} className="bg-copper text-ivory flex flex-1 items-center justify-center gap-2 rounded-full font-bold">
+                {t('book_now')} <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+            </Link>
+        </div>
     );
 }
 
@@ -287,7 +368,7 @@ function Intro() {
         <div ref={ref} className="bg-navy-950 fixed inset-0 z-[100] grid place-items-center" style={{ clipPath: 'inset(0 0 0% 0)' }}>
             <div className="text-center">
                 <div className="overflow-hidden">
-                    <div className="intro-name font-display text-ivory text-3xl font-light md:text-5xl">{site.doctor.name}</div>
+                    <div className="intro-name font-display text-ivory text-3xl font-bold md:text-5xl">{site.doctor.name}</div>
                 </div>
                 <div className="intro-line via-copper mx-auto mt-5 h-px w-48 origin-center bg-gradient-to-r from-transparent to-transparent" />
             </div>
@@ -308,15 +389,16 @@ export default function SiteLayout({ children, title, isHome = false }: { childr
         <SmoothScroll>
             <Head title={title ?? (metaTitle as string)} />
             {isHome && <Intro />}
-            <Nav isHome={isHome} />
+            <Nav />
             <main>{children}</main>
             <Footer />
+            <MobileBar />
             <a
                 href={`https://wa.me/${site.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener"
                 aria-label={t('chat_whatsapp')}
-                className="group fixed bottom-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl shadow-black/20 transition hover:scale-105 ltr:right-5 rtl:left-5"
+                className="group fixed bottom-24 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl shadow-black/20 transition hover:scale-105 md:bottom-5 ltr:right-5 rtl:left-5"
             >
                 <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-20" />
                 <WhatsAppIcon className="relative size-6" />

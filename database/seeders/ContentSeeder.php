@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Clinic;
 use App\Models\Faq;
 use App\Models\GalleryItem;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Setting;
@@ -79,6 +80,35 @@ class ContentSeeder extends Seeder
             ['title' => $t('Clear plan', 'خطة واضحة'), 'text' => $t('Your options, risks and expected recovery, explained in plain language.', 'خياراتك والمخاطر والتعافي المتوقع، بلغة بسيطة وواضحة.')],
             ['title' => $t('Precise surgery', 'جراحة دقيقة'), 'text' => $t('Minimally invasive technique in a fully equipped, accredited hospital.', 'تقنيات طفيفة التوغل في مستشفى معتمد ومجهز بالكامل.')],
             ['title' => $t('Close follow-up', 'متابعة دقيقة'), 'text' => $t('Structured check-ins before and after surgery until you are fully recovered.', 'متابعة منظمة قبل الجراحة وبعدها حتى تمام التعافي.')],
+        ]);
+
+        Setting::put('guide', [
+            'before' => [
+                ['title' => $t('Bring your file', 'أحضر ملفك'), 'text' => $t('Previous scans, lab results and a list of every medicine you take, including supplements.', 'الأشعة والتحاليل السابقة وقائمة بكل الأدوية التي تتناولها، بما فيها المكملات.')],
+                ['title' => $t('Pre-operative tests', 'تحاليل ما قبل الجراحة'), 'text' => $t('Complete the blood tests and ECG requested at your consultation at least 3 days before surgery.', 'أجرِ التحاليل ورسم القلب المطلوبة في الاستشارة قبل الجراحة بثلاثة أيام على الأقل.')],
+                ['title' => $t('Blood thinners', 'مسيلات الدم'), 'text' => $t('Ask before stopping aspirin or any blood thinner. Never stop them on your own.', 'استشرنا قبل إيقاف الأسبرين أو أي مسيل للدم، ولا توقفها من تلقاء نفسك.')],
+                ['title' => $t('Stop smoking', 'توقف عن التدخين'), 'text' => $t('Even a few days without smoking lowers the risk of chest and wound complications.', 'حتى بضعة أيام بدون تدخين تقلل خطر مضاعفات الصدر والجروح.')],
+                ['title' => $t('Arrange a companion', 'رتّب مرافقًا'), 'text' => $t('Someone should take you home and stay with you for the first night.', 'يجب أن يرافقك شخص للعودة إلى المنزل ويبقى معك في الليلة الأولى.')],
+            ],
+            'day' => [
+                ['title' => $t('Fasting', 'الصيام'), 'text' => $t('No food for 8 hours and no clear fluids for 2 hours before your admission time.', 'لا طعام قبل موعد الدخول بثماني ساعات، ولا سوائل صافية قبلها بساعتين.')],
+                ['title' => $t('Shower, no make-up', 'استحم بدون مستحضرات'), 'text' => $t('Shower in the morning. Remove nail polish, jewellery and contact lenses.', 'استحم صباحًا، وأزل طلاء الأظافر والمجوهرات والعدسات اللاصقة.')],
+                ['title' => $t('Morning medicines', 'أدوية الصباح'), 'text' => $t('Take only the medicines we told you to take, with a small sip of water.', 'تناول فقط الأدوية التي أخبرناك بها مع رشفة ماء صغيرة.')],
+                ['title' => $t('Arrive on time', 'احضر في موعدك'), 'text' => $t('Arrive at the hospital at the time given, with your ID and your file.', 'احضر للمستشفى في الموعد المحدد ومعك بطاقة الهوية والملف.')],
+            ],
+            'after' => [
+                ['title' => $t('Walk early', 'امشِ مبكرًا'), 'text' => $t('Short walks every few hours from the day of surgery reduce clots and speed recovery.', 'المشي لفترات قصيرة كل بضع ساعات من يوم الجراحة يقلل الجلطات ويسرّع التعافي.')],
+                ['title' => $t('Wound care', 'العناية بالجروح'), 'text' => $t('Keep dressings clean and dry. You can usually shower after 48 hours.', 'حافظ على الضمادات نظيفة وجافة. يمكنك غالبًا الاستحمام بعد 48 ساعة.')],
+                ['title' => $t('Pain relief', 'مسكنات الألم'), 'text' => $t('Take pain relief regularly for the first days rather than waiting for pain to build.', 'تناول المسكنات بانتظام في الأيام الأولى ولا تنتظر اشتداد الألم.')],
+                ['title' => $t('Diet plan', 'خطة التغذية'), 'text' => $t('Follow the diet stages you were given, especially after bariatric surgery.', 'التزم بمراحل التغذية المحددة لك، خصوصًا بعد جراحات السمنة.')],
+                ['title' => $t('Follow-up visit', 'زيارة المتابعة'), 'text' => $t('Book your follow-up for 7 to 10 days after surgery.', 'احجز زيارة المتابعة بعد 7 إلى 10 أيام من الجراحة.')],
+            ],
+            'warnings' => [
+                ['title' => $t('Fever', 'ارتفاع الحرارة'), 'text' => $t('A temperature above 38°C.', 'حرارة أعلى من 38 درجة.')],
+                ['title' => $t('Worsening pain', 'ألم متزايد'), 'text' => $t('Pain that gets worse instead of better, or is not eased by your medicine.', 'ألم يزداد بدل أن يتحسن، أو لا يهدأ بالمسكنات.')],
+                ['title' => $t('Wound changes', 'تغيرات في الجرح'), 'text' => $t('Redness, swelling or discharge from a wound.', 'احمرار أو تورم أو إفرازات من الجرح.')],
+                ['title' => $t('Vomiting or breathlessness', 'قيء أو ضيق تنفس'), 'text' => $t('Repeated vomiting, chest pain or shortness of breath. Go to the nearest emergency department.', 'قيء متكرر أو ألم في الصدر أو ضيق في التنفس. توجه لأقرب طوارئ.')],
+            ],
         ]);
 
         Setting::put('contact', [
@@ -186,6 +216,45 @@ class ContentSeeder extends Seeder
                 'category' => 'Recovery',
                 'is_published' => true,
                 'published_at' => now(),
+            ]);
+
+            Post::create([
+                'slug' => 'is-bariatric-surgery-right-for-me',
+                'title' => $t('Is bariatric surgery right for me?', 'هل جراحات السمنة مناسبة لي؟'),
+                'excerpt' => $t('BMI, health conditions and commitment: the three things we look at before recommending weight-loss surgery.', 'مؤشر كتلة الجسم والحالة الصحية والالتزام: ثلاثة أمور ننظر إليها قبل التوصية بجراحة السمنة.'),
+                'body' => $t("## Your BMI\n\nSurgery is usually considered from a BMI of 40, or from 35 with conditions such as diabetes or high blood pressure.\n\n## Your health\n\nWe review your heart, lungs, hormones and stomach before choosing a procedure.\n\n## Your commitment\n\nSurgery is a tool. Lasting results come from following the diet plan and the follow-up visits.", "## مؤشر كتلة الجسم\n\nتُطرح الجراحة عادةً من مؤشر 40، أو من 35 مع أمراض مثل السكر أو الضغط.\n\n## حالتك الصحية\n\nنراجع القلب والرئتين والهرمونات والمعدة قبل اختيار الإجراء.\n\n## التزامك\n\nالجراحة أداة، والنتائج الدائمة تأتي من الالتزام بخطة التغذية وزيارات المتابعة."),
+                'category' => 'Bariatric',
+                'is_published' => true,
+                'published_at' => now()->subDays(6),
+            ]);
+            Post::create([
+                'slug' => 'hernia-when-to-operate',
+                'title' => $t('Hernia: when should it be repaired?', 'الفتق: متى يجب إصلاحه؟'),
+                'excerpt' => $t('Most hernias do not go away on their own. Here is how we decide on timing, and the warning signs that need urgent care.', 'معظم حالات الفتق لا تختفي من تلقاء نفسها. إليك كيف نحدد التوقيت وعلامات الخطر التي تستدعي تدخلًا عاجلًا.'),
+                'body' => $t("## Why repair\n\nA hernia tends to grow with time, and a larger hernia is harder to repair.\n\n## Keyhole repair\n\nLaparoscopic mesh repair means small wounds, less pain and a faster return to work.\n\n## Urgent signs\n\nA hernia that becomes hard, painful and cannot be pushed back needs emergency care.", "## لماذا الإصلاح\n\nيميل الفتق للزيادة مع الوقت، والفتق الأكبر أصعب في الإصلاح.\n\n## الإصلاح بالمنظار\n\nإصلاح الفتق بالمنظار والشبكة يعني جروحًا صغيرة وألمًا أقل وعودة أسرع للعمل.\n\n## علامات عاجلة\n\nالفتق الذي يصبح صلبًا ومؤلمًا ولا يمكن إرجاعه يحتاج لتدخل طارئ."),
+                'category' => 'Hernia',
+                'is_published' => true,
+                'published_at' => now()->subDays(12),
+            ]);
+        }
+        if (Page::count() === 0) {
+            Page::create([
+                'slug' => 'privacy-policy',
+                'title' => $t('Privacy policy', 'سياسة الخصوصية'),
+                'intro' => $t('How the clinic handles the information you share through this website.', 'كيف تتعامل العيادة مع المعلومات التي تشاركها عبر هذا الموقع.'),
+                'body' => $t("## What we collect\n\nWhen you request an appointment we collect your name, mobile number and, if you choose, your email and a short note about your case.\n\n## How we use it\n\nWe use it only to contact you about your appointment. We never sell or share it for marketing.\n\n## How long we keep it\n\nRequests are kept for as long as needed to manage your care, then deleted.\n\n## Your rights\n\nYou can ask us to correct or delete your information at any time by calling the clinic.", "## ما نجمعه\n\nعند طلب موعد نجمع اسمك ورقم موبايلك، وبريدك الإلكتروني ونبذة عن حالتك إذا اخترت ذلك.\n\n## كيف نستخدمه\n\nنستخدمه فقط للتواصل معك بخصوص موعدك، ولا نبيعه أو نشاركه لأغراض تسويقية.\n\n## مدة الاحتفاظ\n\nنحتفظ بالطلبات طوال المدة اللازمة لمتابعة رعايتك ثم نحذفها.\n\n## حقوقك\n\nيمكنك طلب تصحيح بياناتك أو حذفها في أي وقت بالاتصال بالعيادة."),
+                'show_in_footer' => true,
+                'is_published' => true,
+                'sort' => 1,
+            ]);
+            Page::create([
+                'slug' => 'medical-disclaimer',
+                'title' => $t('Medical disclaimer', 'إخلاء المسؤولية الطبية'),
+                'intro' => $t('Please read this before acting on anything you read on this site.', 'يرجى قراءة هذا قبل اتخاذ أي إجراء بناءً على ما تقرأه في الموقع.'),
+                'body' => $t("## Information, not advice\n\nThe content on this website is general information. It does not replace an examination and a consultation with a qualified doctor.\n\n## Results vary\n\nPatient stories describe individual experiences. Results differ from one patient to another.\n\n## Emergencies\n\nIf you have a medical emergency, go to the nearest emergency department or call 123.", "## معلومات وليست نصيحة\n\nالمحتوى في هذا الموقع معلومات عامة ولا يغني عن الفحص والاستشارة مع طبيب مختص.\n\n## النتائج تختلف\n\nتجارب المرضى تعبر عن حالات فردية، والنتائج تختلف من مريض لآخر.\n\n## الطوارئ\n\nفي الحالات الطارئة توجه لأقرب قسم طوارئ أو اتصل بـ 123."),
+                'show_in_footer' => true,
+                'is_published' => true,
+                'sort' => 2,
             ]);
         }
     }

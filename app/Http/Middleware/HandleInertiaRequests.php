@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Models\Appointment;
+use App\Models\Page;
+use App\Models\Testimonial;
 use App\Support\Site;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -50,6 +52,8 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn () => $request->session()->get('success'),
             ],
             'site' => $isSite ? fn () => Site::settings() : null,
+            'footerPages' => $isSite ? fn () => Page::published()->where('show_in_footer', true)->get()->map(fn ($p) => ['slug' => $p->slug, 'title' => $p->tr('title')]) : null,
+            'pendingReviews' => fn () => $request->user() && ! $isSite ? Testimonial::where('submitted_online', true)->where('is_published', false)->count() : 0,
             'newBookings' => fn () => $request->user() && ! $isSite ? Appointment::where('status', 'new')->count() : 0,
         ];
     }

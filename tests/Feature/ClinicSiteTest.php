@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Appointment;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\Testimonial;
 use App\Models\User;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,6 +41,14 @@ class ClinicSiteTest extends TestCase
 
             $this->get("/$locale/services/bariatric-surgery")->assertOk();
             $this->get("/$locale/journal")->assertOk();
+            $pages = [
+                'about' => 'public/about', 'services' => 'public/services', 'patient-guide' => 'public/guide',
+                'bmi-calculator' => 'public/bmi', 'gallery' => 'public/gallery', 'testimonials' => 'public/testimonials',
+                'clinics' => 'public/clinics', 'faq' => 'public/faq', 'book' => 'public/book', 'p/privacy-policy' => 'public/page',
+            ];
+            foreach ($pages as $path => $component) {
+                $this->get("/$locale/$path")->assertOk()->assertInertia(fn ($page) => $page->component($component)->has('footerPages', 2));
+            }
             $this->get("/$locale/journal/what-to-expect-after-laparoscopic-surgery")->assertOk();
         }
         $this->get('/ar')->assertSee('dir="rtl"', false)->assertSee('د. محمد حسن صبيح', false);
@@ -65,6 +74,18 @@ class ClinicSiteTest extends TestCase
         $this->assertDatabaseHas('appointments', ['name' => 'أحمد محمد', 'locale' => 'ar', 'status' => 'new']);
     }
 
+    public function test_patient_review_arrives_unpublished_for_approval(): void
+    {
+        $this->post('/en/testimonials', ['name' => 'Sara', 'rating' => 5, 'quote' => 'Excellent care from start to finish, thank you.'])->assertRedirect();
+        $review = Testimonial::where('name', 'Sara')->firstOrFail();
+        $this->assertFalse($review->is_published);
+        $this->assertTrue($review->submitted_online);
+        $this->get('/en/testimonials')->assertInertia(fn ($page) => $page->has('testimonials', 3));
+
+        $this->post('/en/testimonials', ['name' => 'Bot', 'rating' => 5, 'quote' => 'spam spam spam spam spam', 'website' => 'x'])->assertSessionHasErrors('website');
+        $this->get('/sitemap.xml')->assertSee('/ar/patient-guide', false)->assertSee('/en/p/medical-disclaimer', false);
+    }
+
     public function test_booking_is_validated_and_honeypot_blocks_bots(): void
     {
         $this->post('/en/appointments', ['name' => '', 'phone' => 'abc'])->assertSessionHasErrors(['name', 'phone']);
@@ -81,7 +102,7 @@ class ClinicSiteTest extends TestCase
     public function test_admin_pages_render(): void
     {
         $this->actingAs(User::factory()->create());
-        foreach (['/admin', '/admin/appointments', '/admin/services', '/admin/services/create', '/admin/posts', '/admin/testimonials', '/admin/faqs', '/admin/gallery', '/admin/clinics', '/admin/settings/doctor', '/admin/settings/stats', '/admin/settings/seo'] as $url) {
+        foreach (['/admin', '/admin/appointments', '/admin/services', '/admin/services/create', '/admin/posts', '/admin/testimonials', '/admin/faqs', '/admin/gallery', '/admin/clinics', '/admin/pages', '/admin/pages/create', '/admin/settings/guide', '/admin/settings/doctor', '/admin/settings/stats', '/admin/settings/seo'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/admin/services/'.Service::first()->id.'/edit')->assertOk();

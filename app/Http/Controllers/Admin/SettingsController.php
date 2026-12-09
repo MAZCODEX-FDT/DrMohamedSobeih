@@ -19,6 +19,7 @@ class SettingsController extends Controller
         'stats' => [],
         'pillars' => [],
         'journey' => [],
+        'guide' => [],
         'contact' => [],
         'social' => [],
         'seo' => ['og_image'],

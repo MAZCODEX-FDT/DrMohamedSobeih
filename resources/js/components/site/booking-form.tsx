@@ -22,10 +22,12 @@ export default function BookingForm({
     clinics,
     services,
     defaultService,
+    defaultClinic,
 }: {
     clinics: ClinicItem[];
     services: ServiceCard[];
     defaultService?: number;
+    defaultClinic?: number;
 }) {
     const { t, base, site } = useSite();
     const [sent, setSent] = useState(false);
@@ -34,7 +36,7 @@ export default function BookingForm({
         name: '',
         phone: '',
         email: '',
-        clinic_id: '' as string | number,
+        clinic_id: (defaultClinic ?? '') as string | number,
         service_id: (defaultService ?? '') as string | number,
         preferred_date: '',
         preferred_period: '',

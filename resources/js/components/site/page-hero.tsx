@@ -16,7 +16,7 @@ export default function PageHero({ eyebrow, title, lead, children }: { eyebrow: 
                         animateBy="words"
                         trigger="load"
                         delay={80}
-                        className="font-display text-5xl leading-[1.05] font-light tracking-[-0.02em] md:text-7xl"
+                        className="font-display text-5xl leading-[1.05] font-bold tracking-[-0.02em] md:text-7xl"
                     />
                 </h1>
                 {lead && <p className="text-ivory/70 mt-6 max-w-2xl text-lg leading-relaxed">{lead}</p>}

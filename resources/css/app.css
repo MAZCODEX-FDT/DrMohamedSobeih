@@ -273,3 +273,20 @@ html[dir='rtl'] .prose-clinic h2 {
         animation: none;
     }
 }
+
+/* Bold type system */
+body.site {
+    font-weight: 500;
+}
+body.site .font-display {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+html[dir='rtl'] body.site .font-display {
+    font-weight: 700;
+}
+body.site h1,
+body.site h2,
+body.site h3 {
+    font-weight: 700;
+}

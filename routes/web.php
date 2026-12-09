@@ -36,6 +36,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         'faqs' => Admin\FaqController::class,
         'clinics' => Admin\ClinicController::class,
         'gallery' => Admin\GalleryController::class,
+        'pages' => Admin\PageController::class,
     ] as $slug => $controller) {
         Route::get($slug, [$controller, 'index'])->name("$slug.index");
         Route::get("$slug/create", [$controller, 'create'])->name("$slug.create");
@@ -56,8 +57,19 @@ require __DIR__.'/auth.php';
 // Public bilingual site: /ar/... and /en/...
 Route::prefix('{locale}')->where(['locale' => 'ar|en'])->middleware(SetLocale::class)->name('site.')->group(function () {
     Route::get('/', [PublicController::class, 'home'])->name('home');
+    Route::get('about', [PublicController::class, 'about'])->name('about');
+    Route::get('services', [PublicController::class, 'servicesPage'])->name('services');
     Route::get('services/{slug}', [PublicController::class, 'service'])->name('service');
+    Route::get('patient-guide', [PublicController::class, 'guide'])->name('guide');
+    Route::get('bmi-calculator', [PublicController::class, 'bmi'])->name('bmi');
+    Route::get('gallery', [PublicController::class, 'galleryPage'])->name('gallery');
+    Route::get('testimonials', [PublicController::class, 'testimonialsPage'])->name('testimonials');
+    Route::post('testimonials', [PublicController::class, 'review'])->middleware('throttle:3,1')->name('review');
+    Route::get('clinics', [PublicController::class, 'clinicsPage'])->name('clinics');
+    Route::get('faq', [PublicController::class, 'faq'])->name('faq');
+    Route::get('book', [PublicController::class, 'bookPage'])->name('book.page');
     Route::get('journal', [PublicController::class, 'journal'])->name('journal');
     Route::get('journal/{slug}', [PublicController::class, 'post'])->name('post');
+    Route::get('p/{slug}', [PublicController::class, 'customPage'])->name('page');
     Route::post('appointments', [PublicController::class, 'book'])->middleware('throttle:5,1')->name('book');
 });
