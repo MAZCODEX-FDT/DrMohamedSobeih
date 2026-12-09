@@ -94,21 +94,70 @@ class PublicController extends Controller
         ], Site::meta($this->ar() ? 'التخصصات الجراحية' : 'Surgical specialties'));
     }
 
+    /** Keywords used to match testimonials and journal posts to a specialty. */
+    private const SERVICE_KEYWORDS = [
+        'laser-anal-surgery' => ['laser', 'hemorrhoid', 'fissure', 'fistula', 'ليزر', 'بواسير', 'شرخ', 'ناسور'],
+        'bariatric-surgery' => ['bariatric', 'sleeve', 'bypass', 'weight', 'تكميم', 'تحويل', 'سمنة', 'وزن'],
+        'colorectal-surgery' => ['colon', 'colorectal', 'rectal', 'bowel', 'قولون', 'مستقيم'],
+        'hernia-surgery' => ['hernia', 'فتق'],
+        'gallbladder-surgery' => ['gallbladder', 'gall', 'biliary', 'مرار'],
+    ];
+
     public function service(string $slug)
     {
         $service = Service::published()->where('slug', $slug)->firstOrFail();
         $data = [...$service->localized(), 'image' => Site::media($service->image)];
+        foreach (['facts', 'techniques', 'steps', 'recovery', 'faqs'] as $field) {
+            $data[$field] = $this->pairs($data[$field] ?? []);
+        }
+
+        $keywords = self::SERVICE_KEYWORDS[$slug] ?? [];
+        $matches = fn (?string $text) => $text && collect($keywords)->contains(fn ($k) => mb_stripos($text, $k) !== false);
+
+        $testimonials = $this->testimonials();
+        $stories = $testimonials->sortByDesc(fn ($t) => $matches($t['procedure'] ?? null))->take(3)->values();
+
+        $posts = Post::published()->get();
+        $articles = $posts->sortByDesc(fn (Post $p) => $matches($p->category) || $matches($p->tr('title', 'en')))
+            ->take(3)->map(fn (Post $p) => $this->postCard($p))->values();
+
+        $graph = [[
+            '@type' => 'MedicalProcedure',
+            'name' => $data['title'],
+            'description' => $data['excerpt'],
+            'url' => url()->current(),
+        ]];
+        if ($data['faqs']) {
+            $graph[] = [
+                '@type' => 'FAQPage',
+                'mainEntity' => array_map(fn ($f) => [
+                    '@type' => 'Question',
+                    'name' => $f['title'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['text']],
+                ], $data['faqs']),
+            ];
+        }
 
         return $this->page('public/service', [
             'service' => $data,
             'services' => $this->services(),
             'clinics' => $this->clinics(),
+            'stories' => $stories,
+            'articles' => $articles,
         ], Site::meta($data['seo_title'] ?: $data['title'], $data['seo_description'] ?: $data['excerpt'], $data['image'], [
             '@context' => 'https://schema.org',
-            '@type' => 'MedicalProcedure',
-            'name' => $data['title'],
-            'description' => $data['excerpt'],
+            '@graph' => $graph,
         ]));
+    }
+
+    /** Turn "Title | Text" lines into [{title, text}]. */
+    private function pairs(?array $lines): array
+    {
+        return array_values(array_map(function (string $line) {
+            [$title, $text] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+
+            return ['title' => $title, 'text' => $text];
+        }, $lines ?? []));
     }
 
     public function guide()

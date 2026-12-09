@@ -56,6 +56,20 @@ class ClinicSiteTest extends TestCase
         $this->get('/en/services/missing')->assertNotFound();
     }
 
+    public function test_specialty_page_has_rich_details(): void
+    {
+        $this->get('/ar/services/bariatric-surgery')->assertOk()
+            ->assertSee('FAQPage', false)
+            ->assertInertia(fn ($page) => $page->component('public/service')
+                ->where('service.facts.0.title', 'مدة العملية')
+                ->has('service.candidates', 4)
+                ->has('service.techniques', 4)
+                ->has('service.steps', 5)
+                ->has('service.faqs', 4)
+                ->has('stories', 3)
+                ->etc());
+    }
+
     public function test_sitemap_lists_pages(): void
     {
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/services/hernia-surgery', false);

@@ -132,7 +132,7 @@ abstract class ResourceController extends Controller
             match ($f['type']) {
                 'tr-text' => $rules += ["$n.en" => [$req, 'string', 'max:500'], "$n.ar" => [$req, 'string', 'max:500']],
                 'tr-textarea', 'tr-richtext' => $rules += ["$n.en" => [$req, 'string'], "$n.ar" => [$req, 'string']],
-                'tr-list' => $rules += [$n => ['nullable', 'array'], "$n.*.en" => ['nullable', 'string', 'max:300'], "$n.*.ar" => ['nullable', 'string', 'max:300']],
+                'tr-list' => $rules += [$n => ['nullable', 'array'], "$n.*.en" => ['nullable', 'string', 'max:1000'], "$n.*.ar" => ['nullable', 'string', 'max:1000']],
                 'image' => $rules += [$n => [$req === 'required' && $m?->$n ? 'nullable' : $req, 'image', 'max:5120'], "{$n}_remove" => ['nullable', 'boolean']],
                 'number' => $rules += [$n => [$req, 'integer', 'min:0', 'max:100000']],
                 'switch' => $rules += [$n => ['boolean']],

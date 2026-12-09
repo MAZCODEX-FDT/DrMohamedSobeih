@@ -11,7 +11,7 @@ class Service extends Model
 
     protected $guarded = ['id'];
 
-    protected array $translatable = ['title', 'excerpt', 'body', 'highlights', 'seo_title', 'seo_description'];
+    protected array $translatable = ['title', 'excerpt', 'body', 'highlights', 'facts', 'symptoms', 'candidates', 'techniques', 'steps', 'recovery', 'faqs', 'seo_title', 'seo_description'];
 
     protected $casts = ['is_featured' => 'boolean', 'is_published' => 'boolean'];
 

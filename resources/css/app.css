@@ -306,3 +306,10 @@ body.site h3 {
         row-gap: 0.15em;
     }
 }
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}

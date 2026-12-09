@@ -146,15 +146,18 @@ class ContentSeeder extends Seeder
                 $t('Laparoscopic cholecystectomy through tiny incisions, often with same-day discharge.', 'استئصال المرارة بالمنظار عبر فتحات صغيرة، وغالبًا مع الخروج في نفس اليوم.'),
                 [$t('Keyhole technique', 'تقنية المنظار'), $t('Same-day discharge in many cases', 'خروج في نفس اليوم في حالات كثيرة'), $t('Minimal scarring', 'أثر جراحي بسيط')]],
         ];
+        $details = require database_path('seeders/data/service-details.php');
         foreach ($services as $i => [$slug, $icon, $title, $excerpt, $highlights]) {
+            $extra = array_map(fn ($list) => array_map(fn ($p) => ['en' => $p[0], 'ar' => $p[1]], $list), $details[$slug] ?? []);
             Service::updateOrCreate(['slug' => $slug], [
+                ...$extra,
                 'icon' => $icon,
                 'image' => file_exists(public_path("images/services/$slug.webp")) ? "/images/services/$slug.webp" : null,
                 'title' => $title,
                 'excerpt' => $excerpt,
                 'body' => [
-                    'en' => "## Overview\n\n{$excerpt['en']}\n\n## Your journey\n\nEvery case starts with a detailed consultation and review of your tests. Dr. Mohamed Hassan Sobeih explains the procedure, the alternatives and what to expect, then plans the operation and your recovery around you.\n\n## Recovery\n\nWe follow ERAS (Enhanced Recovery After Surgery) principles and stay in close contact after the operation until you are fully back to normal.",
-                    'ar' => "## نظرة عامة\n\n{$excerpt['ar']}\n\n## رحلتك معنا\n\nتبدأ كل حالة باستشارة مفصلة ومراجعة التحاليل. يشرح د. محمد حسن صبيح الإجراء والبدائل وما يمكن توقعه، ثم يخطط للعملية وللتعافي بما يناسبك.\n\n## التعافي\n\nنتبع مبادئ التعافي المعزز بعد الجراحة (ERAS) ونبقى على تواصل دائم بعد العملية حتى تعود لحياتك الطبيعية بالكامل.",
+                    'en' => "## Overview\n\n{$excerpt['en']}\n\n## Why patients choose us\n\nEvery case starts with a detailed consultation and a review of your tests. Dr. Mohamed Hassan Sobeih explains your condition, the options and the alternatives in plain language, then performs the operation himself and follows you personally until you are fully recovered.\n\nWe use minimally invasive techniques whenever they are safe for you, and follow enhanced recovery (ERAS) principles so you can get back on your feet sooner.",
+                    'ar' => "## نظرة عامة\n\n{$excerpt['ar']}\n\n## لماذا يختارنا المرضى\n\nتبدأ كل حالة باستشارة مفصلة ومراجعة التحاليل. يشرح د. محمد حسن صبيح حالتك والخيارات والبدائل بلغة بسيطة، ثم يجري العملية بنفسه ويتابعك شخصيًا حتى تمام التعافي.\n\nنستخدم التقنيات طفيفة التوغل كلما كانت آمنة لحالتك، ونتبع مبادئ التعافي المعزز (ERAS) لتعود إلى حياتك أسرع.",
                 ],
                 'highlights' => $highlights,
                 'is_featured' => true,
