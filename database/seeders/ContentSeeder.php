@@ -45,6 +45,7 @@ class ContentSeeder extends Seeder
                 $t('Certified CCRISP Instructor', 'مدرب معتمد في برنامج CCRISP'),
                 $t('Lecturer of Surgery, Theodor Bilharz Research Institute', 'مدرس الجراحة بمعهد تيودور بلهارس للأبحاث'),
             ],
+            'logo' => '/images/logo.png',
             'photo' => '/images/doctor-hero.webp',
             'portrait' => '/images/doctor-portrait.webp',
         ]);

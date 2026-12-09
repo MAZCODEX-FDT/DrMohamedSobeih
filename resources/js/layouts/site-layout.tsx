@@ -26,9 +26,25 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export { WhatsAppIcon };
 
 /** The uploaded Sobeih logo when there is one, otherwise the built-in monogram. */
-function Monogram({ className }: { className?: string }) {
+/**
+ * The Sobeih logo, painted in the current text colour (the file is used as a mask),
+ * so one white-on-transparent PNG works in ivory, cream or copper.
+ */
+export function Logo({ className }: { className?: string }) {
     const { site } = useSite();
-    if (site.doctor.logo) return <img src={site.doctor.logo} alt={site.doctor.name} className={cn(className, 'w-auto object-contain')} />;
+    if (!site.doctor.logo) return <Monogram className={cn('text-copper', className, 'aspect-square w-auto')} />;
+    const mask = `url("${site.doctor.logo}") center / contain no-repeat`;
+    return (
+        <span
+            role="img"
+            aria-label={site.doctor.name}
+            className={cn('inline-block aspect-[821/231] bg-current', className)}
+            style={{ mask, WebkitMask: mask }}
+        />
+    );
+}
+
+function Monogram({ className }: { className?: string }) {
     return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden>
             <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeOpacity=".45" />
@@ -38,7 +54,7 @@ function Monogram({ className }: { className?: string }) {
 }
 
 function Nav() {
-    const { site, t, locale, base } = useSite();
+    const { t, locale, base } = useSite();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [hidden, setHidden] = useState(false);
@@ -84,11 +100,7 @@ function Nav() {
                     )}
                 >
                     <Link href={base} className="text-cream flex items-center gap-3">
-                        <Monogram className="text-copper size-9" />
-                        <span className="leading-tight">
-                            <span className="font-display text-ivory block text-[15px] font-medium whitespace-nowrap">{site.doctor.name}</span>
-                            <span className="text-cream/60 block text-[10px] tracking-[0.2em] uppercase">{t('services_eyebrow')}</span>
-                        </span>
+                        <Logo className="text-ivory h-10 md:h-12" />
                     </Link>
                     <nav className="hidden items-center gap-6 xl:flex">
                         {links.map((l) => (
@@ -147,7 +159,7 @@ function Nav() {
                 )}
             >
                 <div className="flex items-center justify-between p-5">
-                    <Monogram className="text-copper size-10" />
+                    <Logo className="text-ivory h-10" />
                     <button
                         onClick={() => setOpen(false)}
                         className="border-ivory/20 text-ivory grid size-11 place-items-center rounded-full border"
@@ -225,7 +237,7 @@ function Footer() {
             <div className="mx-auto max-w-7xl px-6">
                 <div className="grid gap-14 md:grid-cols-12">
                     <div className="md:col-span-5">
-                        <Monogram className="text-copper size-14" />
+                        <Logo className="text-ivory h-20 md:h-24" />
                         <p className="font-display mt-6 text-3xl leading-tight font-bold">{t('footer_tag')}</p>
                         <p className="text-ivory/55 mt-4 max-w-sm text-sm">{site.doctor.title}</p>
                     </div>
@@ -348,7 +360,6 @@ function MobileBar() {
 
 function Intro() {
     const ref = useRef<HTMLDivElement>(null);
-    const { site } = useSite();
     const [done, setDone] = useState(() => typeof sessionStorage !== 'undefined' && sessionStorage.getItem('intro') === '1');
 
     useGSAP(
@@ -378,7 +389,9 @@ function Intro() {
         <div ref={ref} className="bg-navy-950 fixed inset-0 z-[100] grid place-items-center" style={{ clipPath: 'inset(0 0 0% 0)' }}>
             <div className="text-center">
                 <div className="overflow-hidden">
-                    <div className="intro-name font-display text-ivory text-3xl font-bold md:text-5xl">{site.doctor.name}</div>
+                    <div className="intro-name text-ivory">
+                        <Logo className="h-20 md:h-32" />
+                    </div>
                 </div>
                 <div className="intro-line via-copper mx-auto mt-5 h-px w-48 origin-center bg-gradient-to-r from-transparent to-transparent" />
             </div>
