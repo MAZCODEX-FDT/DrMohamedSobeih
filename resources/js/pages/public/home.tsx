@@ -153,7 +153,9 @@ function Hero() {
                                 fill="currentColor"
                                 style={{ fontFamily: 'Manrope', direction: 'ltr', unicodeBidi: 'bidi-override' }}
                             >
-                                <textPath href="#circle">{ringText.repeat(2)}</textPath>
+                                <textPath href="#circle" textLength="750" lengthAdjust="spacing">
+                                    {ringText}
+                                </textPath>
                             </text>
                         </g>
                         <circle cx="150" cy="150" r="46" fill="#B87333" />

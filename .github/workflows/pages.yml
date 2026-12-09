@@ -1,0 +1,58 @@
+name: Pages preview
+
+# Builds a static preview of the public site (no PHP needed) and publishes it to the gh-pages branch.
+# In the repo's Settings > Pages, set Source to "Deploy from a branch" and pick gh-pages / (root).
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: pages
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: sqlite3, pdo_sqlite, gd
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '22'
+                  cache: npm
+
+            - name: Install dependencies
+              run: |
+                  composer install --no-interaction --prefer-dist --no-progress
+                  npm ci
+
+            - name: Prepare app with seeded content
+              run: |
+                  cp .env.example .env
+                  php artisan key:generate
+                  touch database/database.sqlite
+                  php artisan migrate --seed --force
+                  npm run build
+
+            - name: Build static preview
+              run: |
+                  php artisan serve --port=8000 > /dev/null 2>&1 &
+                  sleep 4
+                  APP_URL_FOR_SNAPSHOT=http://127.0.0.1:8000 PAGES_BASE="/${{ github.event.repository.name }}/" ./scripts/build-static.sh
+
+            - name: Publish to gh-pages
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                  github_token: ${{ secrets.GITHUB_TOKEN }}
+                  publish_dir: ./dist-static
+                  force_orphan: true

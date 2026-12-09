@@ -59,11 +59,8 @@ function Nav({ isHome }: { isHome: boolean }) {
         { href: anchor('faq'), label: t('nav_faq') },
     ];
 
-    const switchHref = (() => {
-        if (typeof window === 'undefined') return locale === 'ar' ? '/en' : '/ar';
-        const other = locale === 'ar' ? 'en' : 'ar';
-        return window.location.pathname.replace(/^\/(ar|en)/, `/${other}`) + window.location.search;
-    })();
+    const { url } = usePage();
+    const switchHref = url.replace(/^\/(ar|en)/, `/${locale === 'ar' ? 'en' : 'ar'}`);
 
     return (
         <>

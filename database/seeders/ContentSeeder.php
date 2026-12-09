@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Clinic;
 use App\Models\Faq;
+use App\Models\GalleryItem;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Setting;
@@ -43,8 +44,8 @@ class ContentSeeder extends Seeder
                 $t('Certified CCRISP Instructor', 'مدرب معتمد في برنامج CCRISP'),
                 $t('Lecturer of Surgery, Theodor Bilharz Research Institute', 'مدرس الجراحة بمعهد تيودور بلهارس للأبحاث'),
             ],
-            'photo' => null,
-            'portrait' => null,
+            'photo' => '/images/doctor-hero.webp',
+            'portrait' => '/images/doctor-portrait.webp',
         ]);
 
         Setting::put('hero', [
@@ -162,6 +163,17 @@ class ContentSeeder extends Seeder
                 [$t('What if I have an emergency?', 'ماذا أفعل في حالة الطوارئ؟'), $t('Go to the nearest emergency department or call emergency services immediately.', 'توجّه فورًا إلى أقرب قسم طوارئ أو اتصل بخدمات الطوارئ.')],
             ] as $i => [$q, $a]) {
                 Faq::create(['question' => $q, 'answer' => $a, 'sort' => $i + 1]);
+            }
+        }
+
+        if (GalleryItem::count() === 0) {
+            foreach ([1, 2, 3] as $i) {
+                GalleryItem::create([
+                    'image' => "/images/doctor-$i.webp",
+                    'title' => $t('Dr. Mohamed Hassan Sobeih', 'د. محمد حسن صبيح'),
+                    'category' => 'team',
+                    'sort' => $i,
+                ]);
             }
         }
 
