@@ -11,6 +11,7 @@ export interface SiteSettings {
         credentials: string[];
         photo: string | null;
         portrait: string | null;
+        logo?: string | null;
     };
     hero: { eyebrow: string; headline: string; subheadline: string; cta_primary: string; cta_secondary: string };
     about: { statement: string };

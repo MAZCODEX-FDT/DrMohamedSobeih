@@ -13,7 +13,7 @@ class SettingsController extends Controller
 {
     /** Setting groups editable from the dashboard, and which keys inside them are uploads. */
     public const GROUPS = [
-        'doctor' => ['photo', 'portrait'],
+        'doctor' => ['photo', 'portrait', 'logo'],
         'hero' => [],
         'about' => [],
         'stats' => [],

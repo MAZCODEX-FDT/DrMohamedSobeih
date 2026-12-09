@@ -42,6 +42,9 @@ class Site
         if (isset($s['doctor']['photo'])) {
             $s['doctor']['photo'] = static::media($s['doctor']['photo']);
         }
+        if (isset($s['doctor']['logo'])) {
+            $s['doctor']['logo'] = static::media($s['doctor']['logo']);
+        }
         if (isset($s['doctor']['portrait'])) {
             $s['doctor']['portrait'] = static::media($s['doctor']['portrait']);
         }

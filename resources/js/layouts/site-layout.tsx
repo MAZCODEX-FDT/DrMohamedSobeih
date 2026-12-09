@@ -25,7 +25,10 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 export { WhatsAppIcon };
 
+/** The uploaded Sobeih logo when there is one, otherwise the built-in monogram. */
 function Monogram({ className }: { className?: string }) {
+    const { site } = useSite();
+    if (site.doctor.logo) return <img src={site.doctor.logo} alt={site.doctor.name} className={cn(className, 'w-auto object-contain')} />;
     return (
         <svg viewBox="0 0 48 48" className={className} aria-hidden>
             <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeOpacity=".45" />
