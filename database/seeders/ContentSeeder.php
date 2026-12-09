@@ -149,6 +149,7 @@ class ContentSeeder extends Seeder
         foreach ($services as $i => [$slug, $icon, $title, $excerpt, $highlights]) {
             Service::updateOrCreate(['slug' => $slug], [
                 'icon' => $icon,
+                'image' => file_exists(public_path("images/services/$slug.webp")) ? "/images/services/$slug.webp" : null,
                 'title' => $title,
                 'excerpt' => $excerpt,
                 'body' => [

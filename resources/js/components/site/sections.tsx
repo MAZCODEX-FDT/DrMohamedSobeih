@@ -83,14 +83,11 @@ export function Hero() {
                     ease: 'none',
                     scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
                 });
-                gsap.to('.hero-ring-text', { rotate: 360, duration: 40, repeat: -1, ease: 'none' });
             });
             return () => mm.revert();
         },
         { scope: ref },
     );
-
-    const ringText = `MD · MRCS (ENG) · ATLS · CCRISP · `;
 
     return (
         <section ref={ref} id="top" className="grain bg-navy-950 text-ivory relative isolate min-h-[100svh] overflow-hidden">
@@ -155,37 +152,6 @@ export function Hero() {
                 </div>
 
                 <div className="relative order-first mx-auto w-full max-w-[17rem] sm:max-w-sm lg:order-none lg:col-span-5 lg:max-w-none">
-                    <svg
-                        viewBox="0 0 300 300"
-                        direction="ltr"
-                        className="text-cream/70 pointer-events-none absolute -top-10 -right-6 z-10 size-36 md:size-44 rtl:right-auto rtl:-left-6"
-                        aria-hidden
-                    >
-                        <defs>
-                            <path id="circle" d="M150,150 m-120,0 a120,120 0 1,1 240,0 a120,120 0 1,1 -240,0" />
-                        </defs>
-                        <g className="hero-ring-text" style={{ transformOrigin: '150px 150px' }}>
-                            <text
-                                fontSize="19"
-                                letterSpacing="5"
-                                fill="currentColor"
-                                style={{ fontFamily: 'Manrope', direction: 'ltr', unicodeBidi: 'bidi-override' }}
-                            >
-                                <textPath href="#circle" textLength="750" lengthAdjust="spacing">
-                                    {ringText}
-                                </textPath>
-                            </text>
-                        </g>
-                        <circle cx="150" cy="150" r="46" fill="#B87333" />
-                        <path
-                            d="M128 172V128l22 24 22-24v44"
-                            fill="none"
-                            stroke="#FBF6EC"
-                            strokeWidth="5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
                     <div className="hero-portrait relative">
                         <DoctorPortrait
                             src={site.doctor.photo}
