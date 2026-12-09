@@ -356,16 +356,22 @@ export function Services({ services }: { services: ServiceCard[] }) {
                             theme="dark"
                             spotlightColor="rgba(184, 115, 51, 0.35)"
                             intensity={0.25}
-                            className="!border-ivory/10 !bg-navy/60 !h-full !rounded-[1.75rem] !p-0"
+                            className="!border-ivory/10 !bg-navy/60 !h-full !overflow-hidden !rounded-[1.75rem] !p-0"
                         >
-                            <div className="flex h-full min-h-[420px] flex-col p-8">
+                            {s.image && (
+                                <div className="relative aspect-[16/10] overflow-hidden">
+                                    <img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover" />
+                                    <div className="from-navy/90 absolute inset-0 bg-gradient-to-t to-transparent" />
+                                </div>
+                            )}
+                            <div className={cn('flex flex-col p-8', s.image ? 'min-h-[300px]' : 'h-full min-h-[420px]')}>
                                 <div className="flex items-start justify-between">
                                     <span className="border-copper/40 bg-copper/10 grid size-14 place-items-center rounded-2xl border">
                                         <ServiceIcon name={s.icon} className="text-copper size-7" />
                                     </span>
                                     <span className="font-display text-ivory/10 text-5xl font-bold">{String(i + 1).padStart(2, '0')}</span>
                                 </div>
-                                <h3 className="font-display text-ivory mt-auto pt-16 text-3xl leading-tight">{s.title}</h3>
+                                <h3 className="font-display text-ivory mt-auto pt-8 text-3xl leading-tight">{s.title}</h3>
                                 <p className="text-ivory/60 mt-4 text-sm leading-relaxed">{s.excerpt}</p>
                                 {s.highlights && s.highlights.length > 0 && (
                                     <ul className="mt-6 flex flex-wrap gap-2">

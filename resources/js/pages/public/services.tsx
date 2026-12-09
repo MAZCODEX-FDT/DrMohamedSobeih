@@ -19,8 +19,18 @@ function Grid({ services }: Pick<Props, 'services'>) {
                                 <SpotlightCard
                                     theme="light"
                                     spotlightColor="rgba(184, 115, 51, 0.2)"
-                                    className="!border-navy/10 !h-full !rounded-[2rem] !bg-white !p-0"
+                                    className="!border-navy/10 !h-full !overflow-hidden !rounded-[2rem] !bg-white !p-0"
                                 >
+                                    {s.image && (
+                                        <div className={i === 0 ? 'aspect-[21/8] overflow-hidden' : 'aspect-[16/9] overflow-hidden'}>
+                                            <img
+                                                src={s.image}
+                                                alt={s.title}
+                                                loading="lazy"
+                                                className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105"
+                                            />
+                                        </div>
+                                    )}
                                     <div
                                         className={
                                             i === 0
