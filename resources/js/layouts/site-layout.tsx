@@ -68,20 +68,19 @@ function Nav() {
         else lenis?.start();
     }, [open, lenis]);
 
+    // Every page, in the order a patient would look for them.
     const links = [
+        { href: base, label: t('nav_home') },
         { href: `${base}/about`, label: t('nav_about') },
         { href: `${base}/services`, label: t('nav_services') },
         { href: `${base}/patient-guide`, label: t('nav_guide') },
+        { href: `${base}/bmi-calculator`, label: t('nav_bmi') },
         { href: `${base}/testimonials`, label: t('nav_stories') },
         { href: `${base}/clinics`, label: t('nav_clinics') },
+        { href: `${base}/faq`, label: t('nav_faq') },
         { href: `${base}/journal`, label: t('nav_journal') },
     ];
-    const mobileLinks = [
-        { href: base, label: t('nav_home') },
-        ...links,
-        { href: `${base}/bmi-calculator`, label: t('nav_bmi') },
-        { href: `${base}/faq`, label: t('nav_faq') },
-    ];
+    const mobileLinks = links;
 
     const { url } = usePage();
     const path = url.split(/[?#]/)[0];
@@ -95,20 +94,20 @@ function Nav() {
             >
                 <div
                     className={cn(
-                        'mx-auto mt-3 flex max-w-7xl items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-500 md:px-6',
+                        'mx-auto mt-3 flex max-w-[84rem] items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-500 md:px-6',
                         scrolled ? 'glass-nav shadow-navy/30 mx-3 shadow-2xl md:mx-auto' : 'bg-transparent',
                     )}
                 >
                     <Link href={base} className="text-cream flex items-center gap-3">
                         <Logo className="text-ivory h-10 md:h-12" />
                     </Link>
-                    <nav className="hidden items-center gap-6 xl:flex">
+                    <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6">
                         {links.map((l) => (
                             <Link
                                 key={l.href}
                                 href={l.href}
                                 className={cn(
-                                    'group relative text-[13px] font-bold whitespace-nowrap transition',
+                                    'group relative text-[12.5px] font-bold whitespace-nowrap transition 2xl:text-[13px]',
                                     isActive(l.href) ? 'text-cream' : 'text-ivory/75 hover:text-ivory',
                                 )}
                             >
