@@ -351,7 +351,7 @@ export function Services({ services }: { services: ServiceCard[] }) {
                 className="mt-12 flex flex-col gap-5 px-6 lg:w-max lg:flex-row lg:gap-6 lg:ps-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
             >
                 {services.map((s, i) => (
-                    <Link key={s.id} href={`${base}/services/${s.slug}`} className="block lg:w-[400px]">
+                    <Link key={s.id} href={`${base}/services/${s.slug}`} className="group block lg:w-[400px]">
                         <SpotlightCard
                             theme="dark"
                             spotlightColor="rgba(184, 115, 51, 0.35)"
@@ -359,12 +359,18 @@ export function Services({ services }: { services: ServiceCard[] }) {
                             className="!border-ivory/10 !bg-navy/60 !h-full !overflow-hidden !rounded-[1.75rem] !p-0"
                         >
                             {s.image && (
-                                <div className="relative aspect-[16/10] overflow-hidden">
-                                    <img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover" />
-                                    <div className="from-navy/90 absolute inset-0 bg-gradient-to-t to-transparent" />
-                                </div>
+                                <>
+                                    <img
+                                        src={s.image}
+                                        alt=""
+                                        aria-hidden
+                                        loading="lazy"
+                                        className="absolute inset-0 h-full w-full object-cover opacity-45 transition-all duration-[1.2s] group-hover:scale-105 group-hover:opacity-60"
+                                    />
+                                    <div className="from-navy-950 via-navy-950/85 to-navy-950/20 absolute inset-0 bg-gradient-to-t" />
+                                </>
                             )}
-                            <div className={cn('flex flex-col p-8', s.image ? 'min-h-[300px]' : 'h-full min-h-[420px]')}>
+                            <div className="relative flex h-full min-h-[420px] flex-col p-8 [@media(max-height:760px)]:min-h-[340px] [@media(max-height:760px)]:p-6">
                                 <div className="flex items-start justify-between">
                                     <span className="border-copper/40 bg-copper/10 grid size-14 place-items-center rounded-2xl border">
                                         <ServiceIcon name={s.icon} className="text-copper size-7" />
@@ -372,11 +378,14 @@ export function Services({ services }: { services: ServiceCard[] }) {
                                     <span className="font-display text-ivory/10 text-5xl font-bold">{String(i + 1).padStart(2, '0')}</span>
                                 </div>
                                 <h3 className="font-display text-ivory mt-auto pt-8 text-3xl leading-tight">{s.title}</h3>
-                                <p className="text-ivory/60 mt-4 text-sm leading-relaxed">{s.excerpt}</p>
+                                <p className="text-ivory/75 mt-4 text-sm leading-relaxed">{s.excerpt}</p>
                                 {s.highlights && s.highlights.length > 0 && (
-                                    <ul className="mt-6 flex flex-wrap gap-2">
+                                    <ul className="mt-6 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden">
                                         {s.highlights.slice(0, 3).map((h) => (
-                                            <li key={h} className="border-ivory/10 text-cream/75 rounded-full border px-3 py-1 text-[11px]">
+                                            <li
+                                                key={h}
+                                                className="border-ivory/15 bg-navy-950/40 text-cream/85 rounded-full border px-3 py-1 text-[11px]"
+                                            >
                                                 {h}
                                             </li>
                                         ))}
