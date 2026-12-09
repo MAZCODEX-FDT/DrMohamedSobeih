@@ -12,7 +12,7 @@ Bilingual (Arabic / English, full RTL) website and content dashboard for **Dr. M
 | URL | Page |
 | --- | --- |
 | `/` | Redirects to `/ar` (or `/en` when the browser prefers English) |
-| `/{ar\|en}` | Home: hero, credentials marquee, about, key numbers, specialties (pinned horizontal scroll), technology bento, patient journey, testimonials, gallery, clinics, FAQ, booking form, journal |
+| `/{ar\|en}` | Home: hero, credentials marquee, about, key numbers, specialties (pinned horizontal scroll), technology bento, patient journey, testimonials, clinics, FAQ, booking form, journal |
 | `/{ar\|en}/services/{slug}` | Specialty page with booking form |
 | `/{ar\|en}/journal`, `/{ar\|en}/journal/{slug}` | Medical articles |
 | `/sitemap.xml` | Sitemap for both languages |
@@ -24,7 +24,7 @@ SEO: per-page title/description, canonical + `hreflang` alternates, Open Graph t
 Log in at `/login`. Public registration is disabled.
 
 - **Bookings:** filter by status/clinic, search, update status and notes, call or WhatsApp the patient in one click, export CSV (Excel-friendly Arabic)
-- **Content (bilingual):** Services, Journal articles, Testimonials, FAQs, Gallery, Clinics, each with images, ordering and publish switches; per-item SEO for services and articles
+- **Content (bilingual):** Services, Journal articles, Testimonials, FAQs, Clinics, each with images, ordering and publish switches; per-item SEO for services and articles
 - **Site settings:** Doctor profile and photos, home hero, about statement, key numbers, technology cards, patient journey steps, contact, social links, SEO defaults
 
 Content was seeded from the doctor's previous website.

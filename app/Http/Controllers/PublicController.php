@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\Clinic;
 use App\Models\Faq;
-use App\Models\GalleryItem;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
@@ -51,12 +50,6 @@ class PublicController extends Controller
         return Faq::published()->get()->map(fn (Faq $f) => $f->localized(null, ['id', 'question', 'answer']));
     }
 
-    private function gallery(?int $limit = null)
-    {
-        return GalleryItem::published()->when($limit, fn ($q) => $q->take($limit))->get()
-            ->map(fn ($g) => ['id' => $g->id, 'title' => $g->tr('title'), 'category' => $g->category, 'image' => Site::media($g->image)]);
-    }
-
     private function postCard(Post $p): array
     {
         return [
@@ -82,7 +75,6 @@ class PublicController extends Controller
             'clinics' => $this->clinics(),
             'testimonials' => $this->testimonials()->take(3)->values(),
             'faqs' => $this->faqs()->take(4)->values(),
-            'gallery' => $this->gallery(6),
             'posts' => Post::published()->take(3)->get()->map(fn ($p) => $this->postCard($p)),
         ], Site::meta());
     }
@@ -90,7 +82,6 @@ class PublicController extends Controller
     public function about()
     {
         return $this->page('public/about', [
-            'gallery' => $this->gallery(6),
             'testimonials' => $this->testimonials()->take(3)->values(),
         ], Site::meta($this->ar() ? 'عن الطبيب' : 'About the surgeon'));
     }
@@ -132,11 +123,6 @@ class PublicController extends Controller
         ], Site::meta($this->ar() ? 'حاسبة مؤشر كتلة الجسم' : 'BMI calculator', $this->ar()
             ? 'احسب مؤشر كتلة الجسم واعرف إن كنت مرشحًا لجراحات السمنة.'
             : 'Calculate your body mass index and see whether bariatric surgery may be an option for you.'));
-    }
-
-    public function galleryPage()
-    {
-        return $this->page('public/gallery', ['gallery' => $this->gallery()], Site::meta($this->ar() ? 'معرض الصور' : 'Gallery'));
     }
 
     public function testimonialsPage()
@@ -249,7 +235,7 @@ class PublicController extends Controller
 
     public function sitemap()
     {
-        $static = ['', '/about', '/services', '/patient-guide', '/bmi-calculator', '/gallery', '/testimonials', '/clinics', '/faq', '/book', '/journal'];
+        $static = ['', '/about', '/services', '/patient-guide', '/bmi-calculator', '/testimonials', '/clinics', '/faq', '/book', '/journal'];
         $urls = [];
         foreach (['ar', 'en'] as $l) {
             foreach ($static as $s) {

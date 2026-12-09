@@ -1,5 +1,5 @@
 import PageHero from '@/components/site/page-hero';
-import { About, CtaBand, Gallery, Journey, Pillars, Stats, Testimonials, type Props } from '@/components/site/sections';
+import { About, CtaBand, Journey, Pillars, Stats, Testimonials, type Props } from '@/components/site/sections';
 import SiteLayout, { useSite } from '@/layouts/site-layout';
 
 function Hero() {
@@ -17,7 +17,7 @@ function Hero() {
     );
 }
 
-export default function AboutPage({ gallery, testimonials }: Pick<Props, 'gallery' | 'testimonials'>) {
+export default function AboutPage({ testimonials }: Pick<Props, 'testimonials'>) {
     return (
         <SiteLayout>
             <Hero />
@@ -26,7 +26,6 @@ export default function AboutPage({ gallery, testimonials }: Pick<Props, 'galler
             <Journey />
             <Pillars />
             <Testimonials items={testimonials} more />
-            <Gallery items={gallery} more />
             <CtaBand />
         </SiteLayout>
     );

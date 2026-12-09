@@ -60,7 +60,6 @@ function Nav() {
     const mobileLinks = [
         { href: base, label: t('nav_home') },
         ...links,
-        { href: `${base}/gallery`, label: t('nav_gallery') },
         { href: `${base}/bmi-calculator`, label: t('nav_bmi') },
         { href: `${base}/faq`, label: t('nav_faq') },
     ];
@@ -200,7 +199,6 @@ function Footer() {
                 { href: `${base}/about`, label: t('nav_about') },
                 { href: `${base}/services`, label: t('nav_services') },
                 { href: `${base}/clinics`, label: t('nav_clinics') },
-                { href: `${base}/gallery`, label: t('nav_gallery') },
                 { href: `${base}/testimonials`, label: t('nav_stories') },
             ],
         },
@@ -300,7 +298,7 @@ function Footer() {
                         </div>
                     ))}
                 </div>
-                <div className="font-display text-ivory/[0.06] pointer-events-none mt-16 text-[13vw] leading-none font-bold tracking-tight select-none md:text-[9vw]">
+                <div className="font-display text-ivory/[0.06] pointer-events-none mt-16 text-[8vw] leading-none font-bold tracking-tight whitespace-nowrap select-none md:text-[6.2vw]">
                     {site.doctor.short_name}
                 </div>
                 <div className="hairline mt-6" />

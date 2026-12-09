@@ -4,7 +4,6 @@ import {
     CredentialsMarquee,
     CtaBand,
     Faq,
-    Gallery,
     Hero,
     Journal,
     Pillars,
@@ -17,7 +16,7 @@ import ToolsStrip from '@/components/site/tools-strip';
 import SiteLayout from '@/layouts/site-layout';
 
 /** Home is an overview: each section is a teaser that links to its full page. */
-export default function Home({ services, clinics, testimonials, faqs, gallery, posts }: Props) {
+export default function Home({ services, clinics, testimonials, faqs, posts }: Props) {
     return (
         <SiteLayout isHome>
             <Hero />
@@ -28,7 +27,6 @@ export default function Home({ services, clinics, testimonials, faqs, gallery, p
             <Pillars />
             <ToolsStrip />
             <Testimonials items={testimonials} more />
-            <Gallery items={gallery} more />
             <Clinics clinics={clinics} more />
             <Faq faqs={faqs} more />
             <Journal posts={posts} />

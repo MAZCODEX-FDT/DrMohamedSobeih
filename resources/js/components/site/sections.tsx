@@ -25,7 +25,6 @@ export interface Props {
     clinics: ClinicItem[];
     testimonials: { id: number; name: string; procedure: string | null; quote: string; rating: number }[];
     faqs: { id: number; question: string; answer: string }[];
-    gallery: { id: number; title: string | null; category: string | null; image: string }[];
     posts: PostCard[];
     [key: string]: unknown;
 }
@@ -559,50 +558,6 @@ export function Testimonials({ items, more = false }: { items: Props['testimonia
                         <MoreLink href={`${base}/testimonials`} label={t('all_stories')} light />
                     </div>
                 )}
-            </div>
-        </section>
-    );
-}
-
-/* -------------------------------- Gallery -------------------------------- */
-export function Gallery({ items, more = false }: { items: Props['gallery']; more?: boolean }) {
-    const { t, base } = useSite();
-    const ref = useRef<HTMLElement>(null);
-    useGSAP(
-        () => {
-            gsap.utils.toArray<HTMLElement>('.gal-img').forEach((img, i) => {
-                gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, scrub: true } });
-                gsap.from(img.parentElement, {
-                    clipPath: 'inset(15% 15% 15% 15% round 2rem)',
-                    duration: 1.4,
-                    ease: 'expo.out',
-                    delay: (i % 3) * 0.08,
-                    scrollTrigger: { trigger: img.parentElement, start: 'top 85%' },
-                });
-            });
-        },
-        { scope: ref, dependencies: [items.length] },
-    );
-    if (!items.length) return null;
-    return (
-        <section ref={ref} className="bg-ivory py-28">
-            <div className="mx-auto max-w-7xl px-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                    <Eyebrow>{t('gallery_eyebrow')}</Eyebrow>
-                    {more && <MoreLink href={`${base}/gallery`} label={t('view_gallery')} />}
-                </div>
-                <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
-                    {items.map((g) => (
-                        <figure key={g.id} className="relative mb-5 break-inside-avoid overflow-hidden rounded-[1.5rem]">
-                            <img src={g.image} alt={g.title ?? ''} loading="lazy" className="gal-img w-full scale-110 object-cover" />
-                            {g.title && (
-                                <figcaption className="from-navy-950/80 text-ivory absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent p-5 text-sm">
-                                    {g.title}
-                                </figcaption>
-                            )}
-                        </figure>
-                    ))}
-                </div>
             </div>
         </section>
     );

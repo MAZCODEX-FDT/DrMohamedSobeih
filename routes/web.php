@@ -30,7 +30,6 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         'testimonials' => Admin\TestimonialController::class,
         'faqs' => Admin\FaqController::class,
         'clinics' => Admin\ClinicController::class,
-        'gallery' => Admin\GalleryController::class,
         'pages' => Admin\PageController::class,
     ] as $slug => $controller) {
         Route::get($slug, [$controller, 'index'])->name("$slug.index");
@@ -57,7 +56,6 @@ Route::prefix('{locale}')->where(['locale' => 'ar|en'])->middleware(SetLocale::c
     Route::get('services/{slug}', [PublicController::class, 'service'])->name('service');
     Route::get('patient-guide', [PublicController::class, 'guide'])->name('guide');
     Route::get('bmi-calculator', [PublicController::class, 'bmi'])->name('bmi');
-    Route::get('gallery', [PublicController::class, 'galleryPage'])->name('gallery');
     Route::get('testimonials', [PublicController::class, 'testimonialsPage'])->name('testimonials');
     Route::post('testimonials', [PublicController::class, 'review'])->middleware('throttle:3,1')->name('review');
     Route::get('clinics', [PublicController::class, 'clinicsPage'])->name('clinics');

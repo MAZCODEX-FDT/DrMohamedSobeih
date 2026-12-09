@@ -29,7 +29,7 @@ class ContentSeeder extends Seeder
 
         Setting::put('doctor', [
             'name' => $t('Dr. Mohamed Hassan Sobeih', 'د. محمد حسن صبيح'),
-            'short_name' => $t('Dr. Sobeih', 'د. صبيح'),
+            'short_name' => $t('Dr. Mohamed Hassan Sobeih', 'د. محمد حسن صبيح'),
             'title' => $t('Consultant of General & Laparoscopic Surgery', 'استشاري الجراحة العامة وجراحات المناظير'),
             'subtitle' => $t('Lecturer of Surgery & Head of the Operating Theatre, Theodor Bilharz Research Institute (TBRI)', 'مدرس الجراحة ورئيس قسم العمليات بمعهد تيودور بلهارس للأبحاث'),
             'bio' => $t(
@@ -151,8 +151,8 @@ class ContentSeeder extends Seeder
                 'title' => $title,
                 'excerpt' => $excerpt,
                 'body' => [
-                    'en' => "## Overview\n\n{$excerpt['en']}\n\n## Your journey\n\nEvery case starts with a detailed consultation and review of your tests. Dr. Sobeih explains the procedure, the alternatives and what to expect, then plans the operation and your recovery around you.\n\n## Recovery\n\nWe follow ERAS (Enhanced Recovery After Surgery) principles and stay in close contact after the operation until you are fully back to normal.",
-                    'ar' => "## نظرة عامة\n\n{$excerpt['ar']}\n\n## رحلتك معنا\n\nتبدأ كل حالة باستشارة مفصلة ومراجعة التحاليل. يشرح د. صبيح الإجراء والبدائل وما يمكن توقعه، ثم يخطط للعملية وللتعافي بما يناسبك.\n\n## التعافي\n\nنتبع مبادئ التعافي المعزز بعد الجراحة (ERAS) ونبقى على تواصل دائم بعد العملية حتى تعود لحياتك الطبيعية بالكامل.",
+                    'en' => "## Overview\n\n{$excerpt['en']}\n\n## Your journey\n\nEvery case starts with a detailed consultation and review of your tests. Dr. Mohamed Hassan Sobeih explains the procedure, the alternatives and what to expect, then plans the operation and your recovery around you.\n\n## Recovery\n\nWe follow ERAS (Enhanced Recovery After Surgery) principles and stay in close contact after the operation until you are fully back to normal.",
+                    'ar' => "## نظرة عامة\n\n{$excerpt['ar']}\n\n## رحلتك معنا\n\nتبدأ كل حالة باستشارة مفصلة ومراجعة التحاليل. يشرح د. محمد حسن صبيح الإجراء والبدائل وما يمكن توقعه، ثم يخطط للعملية وللتعافي بما يناسبك.\n\n## التعافي\n\nنتبع مبادئ التعافي المعزز بعد الجراحة (ERAS) ونبقى على تواصل دائم بعد العملية حتى تعود لحياتك الطبيعية بالكامل.",
                 ],
                 'highlights' => $highlights,
                 'is_featured' => true,

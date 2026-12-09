@@ -7,7 +7,7 @@ export default function AppLogo() {
                 </svg>
             </div>
             <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-none font-semibold">Dr. Sobeih Clinic</span>
+                <span className="mb-0.5 truncate leading-none font-semibold">Dr. Mohamed Hassan Sobeih</span>
                 <span className="text-muted-foreground truncate text-xs">Content dashboard</span>
             </div>
         </>

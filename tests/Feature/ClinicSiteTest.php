@@ -43,7 +43,7 @@ class ClinicSiteTest extends TestCase
             $this->get("/$locale/journal")->assertOk();
             $pages = [
                 'about' => 'public/about', 'services' => 'public/services', 'patient-guide' => 'public/guide',
-                'bmi-calculator' => 'public/bmi', 'gallery' => 'public/gallery', 'testimonials' => 'public/testimonials',
+                'bmi-calculator' => 'public/bmi', 'testimonials' => 'public/testimonials',
                 'clinics' => 'public/clinics', 'faq' => 'public/faq', 'book' => 'public/book', 'p/privacy-policy' => 'public/page',
             ];
             foreach ($pages as $path => $component) {
@@ -102,7 +102,7 @@ class ClinicSiteTest extends TestCase
     public function test_admin_pages_render(): void
     {
         $this->actingAs(User::factory()->create());
-        foreach (['/admin', '/admin/appointments', '/admin/services', '/admin/services/create', '/admin/posts', '/admin/testimonials', '/admin/faqs', '/admin/gallery', '/admin/clinics', '/admin/pages', '/admin/pages/create', '/admin/settings/guide', '/admin/settings/doctor', '/admin/settings/stats', '/admin/settings/seo'] as $url) {
+        foreach (['/admin', '/admin/appointments', '/admin/services', '/admin/services/create', '/admin/posts', '/admin/testimonials', '/admin/faqs', '/admin/clinics', '/admin/pages', '/admin/pages/create', '/admin/settings/guide', '/admin/settings/doctor', '/admin/settings/stats', '/admin/settings/seo'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/admin/services/'.Service::first()->id.'/edit')->assertOk();
