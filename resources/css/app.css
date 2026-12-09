@@ -180,6 +180,10 @@ html[dir='rtl'] .font-display {
     font-family: var(--font-arabic);
     letter-spacing: 0 !important;
 }
+/* Letter-spacing breaks Arabic letter joining: no tracking anywhere in Arabic. */
+html[dir='rtl'] body.site [class*='tracking-'] {
+    letter-spacing: 0 !important;
+}
 
 body.site {
     background: var(--color-ivory);
