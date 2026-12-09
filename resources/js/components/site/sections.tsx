@@ -123,7 +123,7 @@ export function Hero() {
                             animateBy="words"
                             delay={110}
                             trigger="load"
-                            className="font-display text-ivory text-[2.75rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[5.4rem]"
+                            className="font-display text-ivory text-[2.75rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[5.4rem] rtl:gap-y-3 rtl:leading-[1.5]"
                         />
                     </h1>
                     <p className="hero-fade text-ivory/70 mt-7 max-w-xl text-base leading-relaxed md:text-lg">{site.hero.subheadline}</p>

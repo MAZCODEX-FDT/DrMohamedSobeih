@@ -27,7 +27,7 @@ class ClinicSiteTest extends TestCase
     {
         $this->get('/', ['Accept-Language' => 'ar-EG,ar;q=0.9'])->assertRedirect('/ar');
         $this->get('/', ['Accept-Language' => 'fr-FR'])->assertRedirect('/ar');
-        $this->get('/', ['Accept-Language' => 'en-US,en;q=0.9'])->assertRedirect('/en');
+        $this->get('/', ['Accept-Language' => 'en-US,en;q=0.9'])->assertRedirect('/ar');
     }
 
     public function test_public_pages_render_in_both_languages_with_seo(): void

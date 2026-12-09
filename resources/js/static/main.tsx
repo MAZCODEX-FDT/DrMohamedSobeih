@@ -20,8 +20,7 @@ async function boot() {
         .replace(/index\.html$/, '')
         .replace(/\/$/, '');
     if (!/^\/(ar|en)(\/|$)/.test(path)) {
-        const lang = (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ar';
-        window.location.replace(`${BASE}/${lang}`);
+        window.location.replace(`${BASE}/ar`);
         return;
     }
     let res = await fetch(`${BASE}/data${path}.json`);

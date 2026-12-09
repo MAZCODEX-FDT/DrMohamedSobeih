@@ -3,16 +3,11 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\PublicController;
 use App\Http\Middleware\SetLocale;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Root: send visitors to their language (Arabic by default for Egypt).
-Route::get('/', function (Request $request) {
-    // Arabic unless the browser clearly prefers English.
-    $first = strtolower(substr($request->getLanguages()[0] ?? '', 0, 2));
-    $preferred = $first === 'en' ? 'en' : 'ar';
-
-    return redirect("/$preferred");
+// Root: the site is Arabic first.
+Route::get('/', function () {
+    return redirect('/ar');
 })->name('root');
 
 Route::get('sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
