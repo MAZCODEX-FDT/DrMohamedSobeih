@@ -294,3 +294,15 @@ body.site h2,
 body.site h3 {
     font-weight: 700;
 }
+
+/* Arabic headings need more room between lines (taller letterforms and dots). */
+@layer utilities {
+    html[dir='rtl'] body.site :is(h1, h2, h3, h4, .font-display),
+    html[dir='rtl'] body.site :is(h1, h2, h3, h4, .font-display) * {
+        line-height: 1.55 !important;
+    }
+    html[dir='rtl'] body.site :is(h1, h2, h3, .font-display).flex-wrap,
+    html[dir='rtl'] body.site :is(h1, h2, h3) .flex-wrap {
+        row-gap: 0.15em;
+    }
+}
